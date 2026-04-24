@@ -1,0 +1,32 @@
+Value System_Name (.*)
+Value Serial (.*)
+Value Hardware_UDI (\S+)
+Value Product_Id (.*)
+Value Software_Version (.*)
+Value Camera_1_Model (.*)
+Value Camera_1_Serial (.*)
+Value Camera_2_Model (.*)
+Value Camera_2_Serial (.*)
+Value Camera_3_Model (.*)
+Value Camera_3_Serial (.*)
+Value NAME (\S+.*)
+Value NETWORK_ADDRESS (\S+)
+Value SERIAL_NUMBER (\S+)
+
+Start
+  ^.*SystemUnit Name: ${System_Name}
+  ^---
+  ^.*Hardware Module SerialNumber: ${Serial}
+  ^.*Hardware UDI: ${Hardware_UDI}
+  ^.*ProductId: ${Product_Id}
+  ^.*SystemUnit Software DisplayName: ${Software_Version}
+  ^.*Camera 1 Model: ${Camera_1_Model}
+  ^.*Camera 1 SerialNumber: ${Camera_1_Serial}
+  ^.*Camera 2 Model: ${Camera_2_Model}
+  ^.*Camera 2 SerialNumber: ${Camera_2_Serial}
+  ^.*Camera 3 Model: ${Camera_3_Model}
+  ^.*Camera 3 SerialNumber: ${Camera_3_Serial}
+  ^\*s Peripherals ConnectedDevice \d+ Name: ${NAME}
+  ^\*s Peripherals ConnectedDevice \d+ NetworkAddress: ${NETWORK_ADDRESS}
+  ^\*s Peripherals ConnectedDevice \d+ SerialNumber: ${SERIAL_NUMBER}
+  ^--- -> Record

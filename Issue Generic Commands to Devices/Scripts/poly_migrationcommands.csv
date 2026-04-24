@@ -1,0 +1,27 @@
+command
+provisionserverenable false
+ntpmode manual
+ntpserver set time1.utc.com
+ntpsecondaryserver set time2.utc.com
+systemsetting sipenable True
+systemsetting siptransportprotocol tls
+systemsetting bfcptransportprotocol UDP_Only
+systemsetting sippassword uTc07video
+systemsetting sipregistrarserver aerocucmpub-9888.utcapp.com
+systemsetting sipproxyserver aerocucmpub-9888.utcapp.com
+h323name set """
+usegatekeeper auto
+e164ext set """
+systemsetting iph323enable False
+enablesnmp yes
+snmptrapversion set v2c
+snmpcommunity set utcvid
+"snmpsystemdescription set ""Videoconferencing Device"""
+snmpconsoleip set 10.192.35.164
+encryption requiredallcalls
+dynamicbandwidth yes
+systemsetting maxtxbandwidth 1920
+systemsetting maxrxbandwidth 1920
+maxtimeincall set 2880
+enablepvec no
+reboot now
