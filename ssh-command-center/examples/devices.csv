@@ -1,0 +1,4 @@
+name,host,username,port,device_type
+Room 101,192.0.2.10,admin,22,generic_termserver
+Branch Router,router.example.net,netadmin,22,cisco_ios
+
